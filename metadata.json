@@ -1,0 +1,6 @@
+{
+  "name": "My Notes",
+  "description": "A clean, responsive Notes Management Web Application for creating, viewing, editing, searching, and deleting notes saved in browser Local Storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
