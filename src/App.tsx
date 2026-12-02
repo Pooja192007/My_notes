@@ -53,18 +53,15 @@ export default function App() {
   const now = Date.now();
   const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
 
-  // Recently updated notes
   const recentNotesCount = notes.filter(
     (note) => new Date(note.updatedAt).getTime() >= sevenDaysAgo
   ).length;
 
-  // Sort and filter notes
   const sortedAndFilteredNotes = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
     let filtered = [...notes];
 
-    // Recently updated filter
     if (activeFilter === 'recent') {
       filtered = filtered.filter(
         (note) =>
@@ -73,7 +70,6 @@ export default function App() {
       );
     }
 
-    // Search filter
     if (normalizedQuery) {
       filtered = filtered.filter(
         (note) =>
@@ -82,7 +78,6 @@ export default function App() {
       );
     }
 
-    // Latest updated notes first
     return filtered.sort(
       (a, b) =>
         new Date(b.updatedAt).getTime() -
@@ -90,35 +85,28 @@ export default function App() {
     );
   }, [notes, searchQuery, activeFilter]);
 
-  // Save notes to Local Storage
   const persistNotes = (nextNotes: Note[]) => {
     setNotes(nextNotes);
-
     const error = saveNotesToStorage(nextNotes);
-
     setStorageError(error);
   };
 
-  // Open create note form
   const handleOpenCreate = () => {
     setEditingNote(null);
     setIsFormOpen(true);
   };
 
-  // Open edit note form
   const handleOpenEdit = (note: Note) => {
     setViewingNote(null);
     setEditingNote(note);
     setIsFormOpen(true);
   };
 
-  // Close note form
   const handleCloseForm = () => {
     setIsFormOpen(false);
     setEditingNote(null);
   };
 
-  // Create or update a note
   const handleSaveNote = (title: string, description: string) => {
     const currentTime = new Date().toISOString();
 
@@ -150,13 +138,11 @@ export default function App() {
     handleCloseForm();
   };
 
-  // Request note deletion
   const handleRequestDelete = (note: Note) => {
     setViewingNote(null);
     setDeletingNote(note);
   };
 
-  // Confirm note deletion
   const handleConfirmDelete = () => {
     if (!deletingNote) return;
 
@@ -201,7 +187,7 @@ export default function App() {
                 My Notes
               </h1>
               <p className="text-xs text-slate-500">
-                Your personal workspace
+                Your personal notes dashboard
               </p>
             </div>
           </div>
@@ -349,7 +335,6 @@ export default function App() {
         {/* Notes Section */}
         <section aria-label="Notes collection">
 
-          {/* Section Heading */}
           <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
             <div>
@@ -460,7 +445,6 @@ export default function App() {
 
           ) : sortedAndFilteredNotes.length === 0 ? (
 
-            /* No Results */
             <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
 
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-500">
@@ -490,7 +474,6 @@ export default function App() {
 
           ) : (
 
-            /* Notes Grid */
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
               {sortedAndFilteredNotes.map((note) => (
